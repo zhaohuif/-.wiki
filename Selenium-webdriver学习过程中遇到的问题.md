@@ -42,9 +42,9 @@
 
 `import org.openqa.selenium.remote.DesiredCapabilities;`
 
-`DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();
-		ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS,true);
+`DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();`
+		`ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS,true);`
 
-WebDriver driver = new InternetExplorerDriver(ieCapabilities);`
+`WebDriver driver = new InternetExplorerDriver(ieCapabilities);`
 
 第一种方法，我的浏览器，没用。我用第二种解决了问题。
