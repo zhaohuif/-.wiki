@@ -26,7 +26,7 @@
 
 **解决办法：**其实是因为浏览器更新了，但是之前用的selenium包跟不上，需要更新selenium包，然后我就去官网看了一下，确实最近selenium包相关火狐浏览器的更新做了相应的更新，然后下载下来，在脚本属性里面相应的将包替换一下就好了
 
-**2、使用IE浏览器时，运行脚本，报错，如下**
+**2、刚开始使用IE浏览器时，运行脚本，报错，如下**
 
 `The path to the driver executable must be set by the webdriver.ie.driver system property; for more information, see http://code.google.com/p/selenium/wiki/InternetExplorerDriver. The latest version can be downloaded from http://selenium-release.storage.googleapis.com/index.html`
 
@@ -34,7 +34,7 @@
 
 `System.setProperty("webdriver.ie.driver","D:\\selenium\\IEDriverServer.exe");`
 
-（2） 如果IE浏览器设置安全性较高，在“Internet Options”中都不要选择“Enable Protected Mode”（保护模式），否则可能遇到如下的错误提示。
+**3、如果IE浏览器设置安全性较高，在“Internet Options”中都不要选择“Enable Protected Mode”（保护模式），否则可能遇到如下的错误提示。**
 
 `Exception in thread "main" org.openqa.selenium.remote.SessionNotFoundException: Unexpected error launching Internet Explorer. Protected Mode settings are not the same for all zones. Enable Protected Mode must be set to the same value (enabled or disabled) for all zones. (WARNING: The server did not provide any stacktrace information)`
 
