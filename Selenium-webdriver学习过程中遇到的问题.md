@@ -2,7 +2,7 @@
 
 **1、上传图片，上传文件，selenium不能处理windows窗口，一直不能上传成功**
 
-解决办法：selenium不能处理windows窗口，它能提供的方法就是，把图片或者文件的地址用sendkeys传给【上传文件/图片】控件。然而很多网页里面，程序员都把【上传文件/图片】的控件都写成隐藏的，然后写一些好看的或者需求要求的样式来实现控件的功能。解决这个问题，就得先把隐藏的空间写成可视的。用以下代码实现。
+**解决办法：** selenium不能处理windows窗口，它能提供的方法就是，把图片或者文件的地址用sendkeys传给【上传文件/图片】控件。然而很多网页里面，程序员都把【上传文件/图片】的控件都写成隐藏的，然后写一些好看的或者需求要求的样式来实现控件的功能。解决这个问题，就得先把隐藏的空间写成可视的。用以下代码实现。
 
 `JavascriptExecutor j= (JavascriptExecutor)driver;`
 
@@ -19,3 +19,8 @@
 ` uploadButton.sendKeys(file);  `
 
 文件上传成功！
+
+**2、打开火狐浏览器操作时，弹出更新框，没想想，就点了更新，然后再运行脚本，就开始报错，如下**
+`org.openqa.selenium.firefox.NotConnectedException: Unable to connect to host 127.0.0.1 on port 7055 after 45000 ms. Firefox console output:l\\Temp\\anonymous2906916879776008860webdriver-`
+
+**解决办法：**其实是因为浏览器更新了，但是之前用的selenium包跟不上，需要更新selenium包，然后我就去官网看了一下，确实最近selenium包相关火狐浏览器的更新做了相应的更新，然后下载下来，在脚本属性里面相应的将包替换一下就好了
