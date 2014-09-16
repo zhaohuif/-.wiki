@@ -43,7 +43,8 @@
 `import org.openqa.selenium.remote.DesiredCapabilities;`
 
 `DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();`
-		`ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS,true);`
+
+`ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS,true);`
 
 `WebDriver driver = new InternetExplorerDriver(ieCapabilities);`
 
