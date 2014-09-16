@@ -20,7 +20,7 @@
 
 文件上传成功！
 
-**2、打开火狐浏览器操作时，弹出更新框，没想想，就点了更新，然后再运行脚本，就开始报错，如下**
+**2、（1）打开火狐浏览器操作时，弹出更新框，没想想，就点了更新，然后再运行脚本，就开始报错，如下**
 
 `org.openqa.selenium.firefox.NotConnectedException: Unable to connect to host 127.0.0.1 on port 7055 after 45000 ms. Firefox console output:l\\Temp\\anonymous2906916879776008860webdriver-`
 
@@ -33,3 +33,18 @@
 **解决办法：** 使用IE浏览器，需要配置IE的环境，在官网上下载一个IEDriverServer.exe，并用如下的代码进行设置。
 
 `System.setProperty("webdriver.ie.driver","D:\\selenium\\IEDriverServer.exe");`
+
+（2） 如果IE浏览器设置安全性较高，在“Internet Options”中都不要选择“Enable Protected Mode”（保护模式），否则可能遇到如下的错误提示。
+
+`Exception in thread "main" org.openqa.selenium.remote.SessionNotFoundException: Unexpected error launching Internet Explorer. Protected Mode settings are not the same for all zones. Enable Protected Mode must be set to the same value (enabled or disabled) for all zones. (WARNING: The server did not provide any stacktrace information)`
+
+**解决办法：**  解决方法网上有两种，一种是修改掉IE的设置，不要在任何情况下使用保护模式（protected mode），另一种即是前面代码中如下片段在运行时设置IE的Capabilities。
+
+`import org.openqa.selenium.remote.DesiredCapabilities;`
+
+`DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();
+		ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS,true);
+
+WebDriver driver = new InternetExplorerDriver(ieCapabilities);`
+
+第一种方法，我的浏览器，没用。我用第二种解决了问题。
