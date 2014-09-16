@@ -48,4 +48,4 @@
 
 `WebDriver driver = new InternetExplorerDriver(ieCapabilities);`
 
-第一种方法，我的浏览器，没用。我用第二种解决了问题。
+第一种方法，我的浏览器，没用。我用第二种解决了问题。详细可参考：http://smilejay.com/2012/09/selenium-webdriver-with-ie/
