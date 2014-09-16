@@ -20,7 +20,7 @@
 
 文件上传成功！
 
-**2、（1）打开火狐浏览器操作时，弹出更新框，没想想，就点了更新，然后再运行脚本，就开始报错，如下**
+**2、打开火狐浏览器操作时，弹出更新框，没想想，就点了更新，然后再运行脚本，就开始报错，如下**
 
 `org.openqa.selenium.firefox.NotConnectedException: Unable to connect to host 127.0.0.1 on port 7055 after 45000 ms. Firefox console output:l\\Temp\\anonymous2906916879776008860webdriver-`
 
