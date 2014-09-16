@@ -28,4 +28,8 @@
 
 **2、使用IE浏览器时，运行脚本，报错，如下**
 
-`The path to the driver executable must be set by the webdriver.ie.driver system property; for more information, see http://code.google.com/p/selenium/wiki/InternetExplorerDriver. The latest version can be downloaded from http://code.google.com/p/selenium/downloads/list`
+`The path to the driver executable must be set by the webdriver.ie.driver system property; for more information, see http://code.google.com/p/selenium/wiki/InternetExplorerDriver. The latest version can be downloaded from http://selenium-release.storage.googleapis.com/index.html`
+
+**解决办法：** 使用IE浏览器，需要配置IE的环境，在官网上下载一个IEDriverServer.exe，并用如下的代码进行设置。
+
+`System.setProperty("webdriver.ie.driver","D:\\selenium\\IEDriverServer.exe");`
