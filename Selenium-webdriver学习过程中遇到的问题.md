@@ -26,7 +26,7 @@
 
 **解决办法：**其实是因为浏览器更新了，但是之前用的selenium包跟不上，需要更新selenium包，然后我就去官网看了一下，确实最近selenium包相关火狐浏览器的更新做了相应的更新，然后下载下来，在脚本属性里面相应的将包替换一下就好了
 
-**2、刚开始使用IE浏览器时，运行脚本，报错，如下**
+**3、刚开始使用IE浏览器时，运行脚本，报错，如下**
 
 `The path to the driver executable must be set by the webdriver.ie.driver system property; for more information, see http://code.google.com/p/selenium/wiki/InternetExplorerDriver. The latest version can be downloaded from http://selenium-release.storage.googleapis.com/index.html`
 
@@ -34,7 +34,7 @@
 
 `System.setProperty("webdriver.ie.driver","D:\\selenium\\IEDriverServer.exe");`
 
-**3、如果IE浏览器设置安全性较高，在“Internet Options”中都不要选择“Enable Protected Mode”（保护模式），否则可能遇到如下的错误提示。**
+**4、如果IE浏览器设置安全性较高，在“Internet Options”中都不要选择“Enable Protected Mode”（保护模式），否则可能遇到如下的错误提示。**
 
 `Exception in thread "main" org.openqa.selenium.remote.SessionNotFoundException: Unexpected error launching Internet Explorer. Protected Mode settings are not the same for all zones. Enable Protected Mode must be set to the same value (enabled or disabled) for all zones. (WARNING: The server did not provide any stacktrace information)`
 
@@ -49,3 +49,18 @@
 `WebDriver driver = new InternetExplorerDriver(ieCapabilities);`
 
 第一种方法，我的浏览器，没用。我用第二种解决了问题。详细可参考：http://smilejay.com/2012/09/selenium-webdriver-with-ie/
+
+**5、iframe问题处理**
+
+问题：有时候我们在定位一个页面元素的时候发现一直定位不了，反复检查自己写的定位器没有任何问题，代码也没有任何问题。这时你就要看一下这个页面元素是 否在一个iframe中，这可能就是找不到的原因之一。如果你在一个default content中查找一个在iframe中的元素，那肯定是找不到的。反之你在一个iframe中查找另一个iframe元素或default content中的元素，那必然也定位不到。
+
+**解决办法：**先通过switch进入到iframe中，找到想找的元素，然后跳出来，进行其他的操作，如以下代码：
+`WebElement aiframe = driver.findElement(By.tagName("iframe"));`//定位iframe元素
+
+`driver.switchTo().frame(aiframe);`//进入到iframe中
+
+`WebElement content=driver.findElement(By.className("CSS1Compat"));`//在iframe中定位要找的元素
+
+`content.sendKeys("cke_contents_content");`//操作元素
+	
+`driver.switchTo().defaultContent();`//跳出iframe，不跳出来是不能进行iframe外的操作的
