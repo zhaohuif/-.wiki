@@ -99,7 +99,7 @@ WebDriver driver = new FirefoxDriver();
 //System.out.println("当前页面的源码:"+s);
 
 
-`5.总结`
+**5.总结**
 
 操作浏览器的主要方法都来自org.openqa.selenium.WebDriver这个接口中。
 
