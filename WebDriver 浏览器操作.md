@@ -20,11 +20,20 @@
         
 **B.ie**
 
+`import org.openqa.selenium.ie.*;`
+
+`import org.openqa.selenium.remote.DesiredCapabilities;`
+
 //打开ie
+`System.setProperty("webdriver.ie.driver","D:\\selenium\\IEDriverServer.exe");`
 
-` WebDriver ie_driver = new InternetExplorerDriver();`
+`DesiredCapabilities ieCapabilities = DesiredCapabilities.internetExplorer();`
 
-具体可参考selenium问题篇
+`ieCapabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS,true);`
+
+`WebDriver driver = new InternetExplorerDriver(ieCapabilities);`
+
+* 具体可参考selenium问题篇
 
 **C.chrome**
 
@@ -34,22 +43,11 @@
 
 //打开chrome
 
-       ` WebDriver driver = new ChromeDriver();`
+`import org.openqa.selenium.chrome.*;`
 
-另一种启动chrome 的方法
+`System.setProperty("webdriver.chrome.driver","D:\\selenium\\chromedriver.exe");`
 
-wiki介绍：http://code.google.com/p/selenium/wiki/ChromeDriver
-
-//打开chrome 
-
-        `System.setProperty("webdriver.chrome.driver", "D:\\chromedriver.exe"); `
-
-       ` System.setProperty("webdriver.chrome.bin", 
-                            C:\\Documents and Settings\\fy\\Local Settings" 
-                            +"\\Application Data\\Google\\Chrome\\Application\\chrome.exe"); `
-
-Chromium介绍：http://code.google.com/p/chromium/
-
+`WebDriver driver = new ChromeDriver();`
 
 
 **2.页面跳转url**
